@@ -1,0 +1,28 @@
+name: love-calculator
+
+services:
+  web:
+    build: .
+    image: olalamla/love-calculator:1.0
+    ports:
+      - "8000:8000"
+    environment:
+      - REDIS_HOST=redis
+    depends_on:
+      - redis
+    networks:
+      - lovenet
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    volumes:
+      - lovedata:/data
+    networks:
+      - lovenet
+
+networks:
+  lovenet:
+
+volumes:
+  lovedata:
